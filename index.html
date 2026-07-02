@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Experience the magic of receiving your Hogwarts acceptance letter — an immersive 3D journey.">
+    <title>Your Hogwarts Acceptance Letter — An Immersive 3D Experience</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600&family=MedievalSharp&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loader">
+        <div class="loader-inner">
+            <div class="loader-crest">H</div>
+            <p class="loader-text">Entering the Wizarding World...</p>
+            <div class="loader-bar"><div class="loader-fill"></div></div>
+        </div>
+    </div>
+
+    <!-- Three.js Canvas -->
+    <canvas id="scene-canvas"></canvas>
+
+    <!-- Scroll Hint -->
+    <div id="scroll-hint" class="scroll-hint">
+        <div class="scroll-mouse">
+            <div class="scroll-wheel"></div>
+        </div>
+        <span>Scroll to fly forward</span>
+    </div>
+
+    <!-- Progress Bar -->
+    <div id="progress-bar"><div id="progress-fill"></div></div>
+
+    <!-- Navigation Dots -->
+    <nav id="nav-dots">
+        <button class="dot active" data-index="0"><span>Night Sky</span></button>
+        <button class="dot" data-index="1"><span>The Owl</span></button>
+        <button class="dot" data-index="2"><span>The Letter</span></button>
+        <button class="dot" data-index="3"><span>Supplies</span></button>
+        <button class="dot" data-index="4"><span>Uniform</span></button>
+        <button class="dot" data-index="5"><span>Books</span></button>
+        <button class="dot" data-index="6"><span>Equipment</span></button>
+        <button class="dot" data-index="7"><span>Pets</span></button>
+        <button class="dot" data-index="8"><span>Platform 9¾</span></button>
+        <button class="dot" data-index="9"><span>Hogwarts</span></button>
+    </nav>
+
+    <!-- ===== OVERLAY SECTIONS ===== -->
+    <div id="overlay">
+
+        <!-- Section 0: Intro -->
+        <section class="panel" id="panel-intro">
+            <h1 class="hero-pre">HOGWARTS SCHOOL</h1>
+            <p class="hero-of">of</p>
+            <h2 class="hero-main">Witchcraft &amp; Wizardry</h2>
+        </section>
+
+        <!-- Section 1: Owl -->
+        <section class="panel" id="panel-owl">
+            <div class="panel-card glass">
+                <img src="assets/owl.png" alt="Magical owl carrying your letter" class="owl-img">
+                <p class="owl-text">An owl has been dispatched with your letter...</p>
+            </div>
+        </section>
+
+        <!-- Section 2: The Letter -->
+        <section class="panel" id="panel-letter">
+            <div class="letter-parchment">
+                <div class="letter-header-block">
+                    <div class="letter-crest-icon">H</div>
+                    <h3>HOGWARTS SCHOOL<br><em>of</em> WITCHCRAFT <em>and</em> WIZARDRY</h3>
+                    <p class="hm-line">Headmaster: Albus Dumbledore</p>
+                    <p class="hm-sub">(Order of Merlin, First Class, Grand Sorc., Chf. Warlock,<br>Supreme Mugwump, International Confed. of Wizards)</p>
+                </div>
+                <div class="letter-text">
+                    <p>Dear Ms. Ankita,</p>
+                    <p>We are pleased to inform you that you have been accepted at <strong>Hogwarts School of Witchcraft and Wizardry</strong>. Please find enclosed a list of all necessary books and equipment.</p>
+                    <p>Term begins on <strong>1 September</strong>. We await your owl by no later than <strong>31 July</strong>.</p>
+                    <p class="sig">Yours sincerely,</p>
+                    <p class="sig-name">Minerva McGonagall</p>
+                    <p class="sig-title">Deputy Headmistress</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Supplies Header -->
+        <section class="panel" id="panel-supplies">
+            <div class="panel-card glass wide">
+                <h3 class="section-title gold">Required Equipment</h3>
+                <p class="section-sub">First-year students will require the following</p>
+                <div class="ornament"><span>✦</span><div class="orn-line"></div><span>✦</span></div>
+            </div>
+        </section>
+
+        <!-- Section 4: Uniform -->
+        <section class="panel" id="panel-uniform">
+            <div class="panel-card glass wide">
+                <h3 class="section-title">Uniform</h3>
+                <ul class="supply-list">
+                    <li><b>3×</b> Plain Work Robes <span class="dim">(black)</span></li>
+                    <li><b>1×</b> Pointed Hat <span class="dim">(black, for day wear)</span></li>
+                    <li><b>1×</b> Pair of Protective Gloves <span class="dim">(dragon hide or similar)</span></li>
+                    <li><b>1×</b> Winter Cloak <span class="dim">(black, silver fastenings)</span></li>
+                </ul>
+                <p class="note">All pupils' clothes should carry name tags.</p>
+            </div>
+        </section>
+
+        <!-- Section 5: Books -->
+        <section class="panel" id="panel-books">
+            <div class="panel-card glass wide">
+                <h3 class="section-title">Course Books</h3>
+                <ul class="supply-list books">
+                    <li><span class="spine" style="--c:#8B0000"></span> The Standard Book of Spells (Grade 1) <span class="dim">— Miranda Goshawk</span></li>
+                    <li><span class="spine" style="--c:#1a472a"></span> A History of Magic <span class="dim">— Bathilda Bagshot</span></li>
+                    <li><span class="spine" style="--c:#4a2c6e"></span> Magical Theory <span class="dim">— Adalbert Waffling</span></li>
+                    <li><span class="spine" style="--c:#2c3e6e"></span> A Beginner's Guide to Transfiguration <span class="dim">— Emeric Switch</span></li>
+                    <li><span class="spine" style="--c:#2d5a1e"></span> One Thousand Magical Herbs and Fungi <span class="dim">— Phyllida Spore</span></li>
+                    <li><span class="spine" style="--c:#4a1a6e"></span> Magical Drafts and Potions <span class="dim">— Arsenius Jigger</span></li>
+                    <li><span class="spine" style="--c:#6e4a1a"></span> Fantastic Beasts and Where to Find Them <span class="dim">— Newt Scamander</span></li>
+                    <li><span class="spine" style="--c:#1a1a3e"></span> The Dark Forces: A Guide to Self-Protection <span class="dim">— Quentin Trimble</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Section 6: Equipment -->
+        <section class="panel" id="panel-equipment">
+            <div class="panel-card glass wide">
+                <h3 class="section-title">Other Equipment</h3>
+                <ul class="supply-list equip">
+                    <li><span class="eq-icon">✦</span> 1 Wand</li>
+                    <li><span class="eq-icon">⚗</span> 1 Cauldron <span class="dim">(pewter, standard size 2)</span></li>
+                    <li><span class="eq-icon">🧪</span> 1 Set of Glass or Crystal Phials</li>
+                    <li><span class="eq-icon">🔭</span> 1 Telescope</li>
+                    <li><span class="eq-icon">⚖</span> 1 Set of Brass Scales</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Section 7: Pets -->
+        <section class="panel" id="panel-pets">
+            <div class="panel-card glass wide">
+                <h3 class="section-title">Pets</h3>
+                <p class="section-sub">Students may also bring, if they desire —</p>
+                <div class="pets-row">
+                    <div class="pet-opt"><span class="pet-icon">🦉</span><span>An Owl</span></div>
+                    <span class="pet-or">or</span>
+                    <div class="pet-opt"><span class="pet-icon">🐱</span><span>A Cat</span></div>
+                    <span class="pet-or">or</span>
+                    <div class="pet-opt"><span class="pet-icon">🐸</span><span>A Toad</span></div>
+                </div>
+                <p class="warning">PARENTS ARE REMINDED THAT FIRST YEARS ARE <strong>NOT</strong> ALLOWED THEIR OWN BROOMSTICKS</p>
+            </div>
+        </section>
+
+        <!-- Section 8: Platform 9¾ -->
+        <section class="panel" id="panel-platform">
+            <div class="panel-card glass wide">
+                <div class="platform-sign-ui">
+                    <span class="plat-num">9</span><span class="plat-frac">¾</span>
+                </div>
+                <h3 class="section-title red">The Hogwarts Express</h3>
+                <p>Departs King's Cross Station</p>
+                <p class="gold-text">Platform Nine and Three-Quarters</p>
+                <p class="date-text">1st September — 11:00 AM sharp</p>
+            </div>
+        </section>
+
+        <!-- Section 9: Finale -->
+        <section class="panel" id="panel-finale">
+            <img src="assets/castle.png" alt="Hogwarts Castle" class="castle-img" id="castle-img">
+            <h2 class="finale-title">Welcome to Hogwarts</h2>
+            <p class="finale-quote">"Hogwarts will always be there to welcome you home."</p>
+            <p class="finale-attr">— J.K. Rowling</p>
+            <p class="finale-date">We await your owl by <strong>31st July</strong></p>
+            <button id="accept-btn" class="accept-btn">Accept Your Place ✨</button>
+        </section>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
